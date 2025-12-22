@@ -4,6 +4,8 @@
  */
 package view;
 
+import javax.swing.JOptionPane;
+
 /**
  *
  * @author JorgeUCTEstudio
@@ -17,10 +19,20 @@ public class frmPrincipal extends javax.swing.JFrame {
         initComponents();
         setSize(1024, 768);
         setLocationRelativeTo(null);
-        setDefaultCloseOperation(EXIT_ON_CLOSE);
+        setDefaultCloseOperation(DO_NOTHING_ON_CLOSE); //No hagas nada cuando se cierre (presione la X)
         setTitle("Registro Cabañas");
         setResizable(false);
 
+    }
+    
+    public void Salir() {
+        int respuesta = JOptionPane.showConfirmDialog(this, "¿Estás seguro de que deseas salir?", "Confirmar salida",
+                JOptionPane.YES_NO_OPTION,
+                JOptionPane.QUESTION_MESSAGE
+        );
+        if (respuesta == JOptionPane.YES_OPTION) {
+            System.exit(0);
+        }
     }
     
     
@@ -41,12 +53,18 @@ public class frmPrincipal extends javax.swing.JFrame {
         jLabel2 = new javax.swing.JLabel();
         jLabel1 = new javax.swing.JLabel();
         jLabel3 = new javax.swing.JLabel();
+        btnRegistrarCliente1 = new javax.swing.JButton();
         jMenuBar1 = new javax.swing.JMenuBar();
         jMenu1 = new javax.swing.JMenu();
         jMenuItem2 = new javax.swing.JMenuItem();
         jMenu2 = new javax.swing.JMenu();
 
-        setDefaultCloseOperation(javax.swing.WindowConstants.EXIT_ON_CLOSE);
+        setDefaultCloseOperation(javax.swing.WindowConstants.DO_NOTHING_ON_CLOSE);
+        addWindowListener(new java.awt.event.WindowAdapter() {
+            public void windowClosing(java.awt.event.WindowEvent evt) {
+                formWindowClosing(evt);
+            }
+        });
         getContentPane().setLayout(new org.netbeans.lib.awtextra.AbsoluteLayout());
 
         jPanel1.setBackground(new java.awt.Color(0, 0, 0));
@@ -55,37 +73,52 @@ public class frmPrincipal extends javax.swing.JFrame {
         getContentPane().add(jPanel1, new org.netbeans.lib.awtextra.AbsoluteConstraints(0, 0, 1010, 130));
 
         btnSalir.setText("Salir");
+        btnSalir.addActionListener(new java.awt.event.ActionListener() {
+            public void actionPerformed(java.awt.event.ActionEvent evt) {
+                btnSalirActionPerformed(evt);
+            }
+        });
         getContentPane().add(btnSalir, new org.netbeans.lib.awtextra.AbsoluteConstraints(10, 600, 150, 70));
 
-        btnRevisarCliente.setText("Revisar cliente");
-        btnRevisarCliente.setToolTipText("Has click aquí para revisar a tu cliente");
+        btnRevisarCliente.setText("Gestion De Deudas");
+        btnRevisarCliente.setToolTipText("Aquí puedes revisar los deudores");
         btnRevisarCliente.setActionCommand("Revisar Cliente");
-        getContentPane().add(btnRevisarCliente, new org.netbeans.lib.awtextra.AbsoluteConstraints(10, 390, 150, 70));
+        btnRevisarCliente.setEnabled(false);
+        getContentPane().add(btnRevisarCliente, new org.netbeans.lib.awtextra.AbsoluteConstraints(10, 300, 150, 70));
 
-        btnRegistrarCliente.setText("Registrar cliente");
-        btnRegistrarCliente.setToolTipText("Has click aquí para registrar a tu cliente");
+        btnRegistrarCliente.setText("Registrar Cliente");
+        btnRegistrarCliente.setToolTipText("Has click aquí para ingresar a tu cliente");
         btnRegistrarCliente.addActionListener(new java.awt.event.ActionListener() {
             public void actionPerformed(java.awt.event.ActionEvent evt) {
                 btnRegistrarClienteActionPerformed(evt);
             }
         });
-        getContentPane().add(btnRegistrarCliente, new org.netbeans.lib.awtextra.AbsoluteConstraints(10, 270, 150, 70));
+        getContentPane().add(btnRegistrarCliente, new org.netbeans.lib.awtextra.AbsoluteConstraints(10, 220, 150, 70));
 
         jLabel2.setFont(new java.awt.Font("Segoe UI", 2, 12)); // NOI18N
         jLabel2.setText("Develop by Jorge Mendoza");
         getContentPane().add(jLabel2, new org.netbeans.lib.awtextra.AbsoluteConstraints(850, 680, -1, -1));
 
-        jLabel1.setFont(new java.awt.Font("Segoe UI", 1, 48)); // NOI18N
+        jLabel1.setFont(new java.awt.Font("Segoe UI", 2, 48)); // NOI18N
         jLabel1.setText("REGISTRO CABAÑAS ");
-        getContentPane().add(jLabel1, new org.netbeans.lib.awtextra.AbsoluteConstraints(330, 160, 750, 130));
+        getContentPane().add(jLabel1, new org.netbeans.lib.awtextra.AbsoluteConstraints(230, 170, 750, 130));
 
         jLabel3.setIcon(new javax.swing.ImageIcon(getClass().getResource("/resources/cabaña.jpg"))); // NOI18N
         jLabel3.setText("jLabel3");
         getContentPane().add(jLabel3, new org.netbeans.lib.awtextra.AbsoluteConstraints(230, 270, 720, 400));
 
+        btnRegistrarCliente1.setText("Gestionar Clientes");
+        btnRegistrarCliente1.setToolTipText("Has click aquí para editar  a tu cliente");
+        btnRegistrarCliente1.addActionListener(new java.awt.event.ActionListener() {
+            public void actionPerformed(java.awt.event.ActionEvent evt) {
+                btnRegistrarCliente1ActionPerformed(evt);
+            }
+        });
+        getContentPane().add(btnRegistrarCliente1, new org.netbeans.lib.awtextra.AbsoluteConstraints(10, 380, 150, 70));
+
         jMenu1.setText("Ayuda");
 
-        jMenuItem2.setText("Sobre el estudiante");
+        jMenuItem2.setText("Más información");
         jMenuItem2.addActionListener(new java.awt.event.ActionListener() {
             public void actionPerformed(java.awt.event.ActionEvent evt) {
                 jMenuItem2ActionPerformed(evt);
@@ -102,13 +135,28 @@ public class frmPrincipal extends javax.swing.JFrame {
     }// </editor-fold>//GEN-END:initComponents
 
     private void jMenuItem2ActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_jMenuItem2ActionPerformed
-        // TODO add your handling code here:
+        frmInformación objetoInformación = new frmInformación(this,true);
+        objetoInformación.setVisible(true);
     }//GEN-LAST:event_jMenuItem2ActionPerformed
 
     private void btnRegistrarClienteActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_btnRegistrarClienteActionPerformed
-        frmRegistroCliente objetoRegistroCliente = new frmRegistroCliente(this,true);
-        objetoRegistroCliente.setVisible(true);
+        frmRegistroCliente objetoRegistroCliente = new frmRegistroCliente(this,true); //Esto instancia el formulario 
+        objetoRegistroCliente.setVisible(true); //Vuelve visible al formulario
+        
     }//GEN-LAST:event_btnRegistrarClienteActionPerformed
+
+    private void btnSalirActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_btnSalirActionPerformed
+     Salir();
+    }//GEN-LAST:event_btnSalirActionPerformed
+
+    private void btnRegistrarCliente1ActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_btnRegistrarCliente1ActionPerformed
+       frmGestionar objetoGestionarCliente = new frmGestionar(this,true);//Esto instancia el formulario 
+       objetoGestionarCliente.setVisible(true);//Vuelve visible al formulario
+    }//GEN-LAST:event_btnRegistrarCliente1ActionPerformed
+
+    private void formWindowClosing(java.awt.event.WindowEvent evt) {//GEN-FIRST:event_formWindowClosing
+    JOptionPane.showMessageDialog(this, "Debe utilizar el botón 'Salir' para cerrar la aplicación.");
+    }//GEN-LAST:event_formWindowClosing
 
     /**
      * @param args the command line arguments
@@ -147,6 +195,7 @@ public class frmPrincipal extends javax.swing.JFrame {
 
     // Variables declaration - do not modify//GEN-BEGIN:variables
     private javax.swing.JButton btnRegistrarCliente;
+    private javax.swing.JButton btnRegistrarCliente1;
     private javax.swing.JButton btnRevisarCliente;
     private javax.swing.JButton btnSalir;
     private javax.swing.JLabel jLabel1;

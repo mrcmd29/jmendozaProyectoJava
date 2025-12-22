@@ -1,14 +1,18 @@
-/*
- * Click nbfs://nbhost/SystemFileSystem/Templates/Licenses/license-default.txt to change this license
- * Click nbfs://nbhost/SystemFileSystem/Templates/GUIForms/JDialog.java to edit this template
- */
+
 package view;
 
-/**
- *
- * @author JorgeUCTEstudio
- */
+import controller.Crud;
+import java.sql.Connection;
+import java.sql.ResultSet;
+import java.sql.Statement;
+import javax.swing.JOptionPane;
+import model.Conexion;
+
+
 public class frmRegistroCliente extends javax.swing.JDialog {
+    
+    Conexion objetoConexion = new Conexion();
+    Crud clienteCrud = new Crud();
 
     /**
      * Creates new form frmRegistroCliente
@@ -16,12 +20,61 @@ public class frmRegistroCliente extends javax.swing.JDialog {
     public frmRegistroCliente(java.awt.Frame parent, boolean modal) {
         super(parent, modal);
         initComponents();
-        setSize(800, 600);
+        setSize(825, 600);
         setLocationRelativeTo(null);
+        setDefaultCloseOperation(DO_NOTHING_ON_CLOSE);
+        llenarComboPagos();
+        cmbTipoPago.setEnabled(false);
+        
 
         setTitle("Registro clientes");
         setResizable(false);
+        
 
+    }
+    
+    public void llenarComboPagos() {
+    Connection conexion = null;
+    Statement sentenciaSQL = null;
+    ResultSet resultadoConsulta = null;
+    
+    // Instanciamos tu clase de conexión para obtener el enlace
+    model.Conexion objetoConexion = new model.Conexion();
+
+    try {
+        conexion = objetoConexion.establecerConexion();
+        sentenciaSQL = conexion.createStatement();
+        // Consultamos tu tabla medios_pago
+        resultadoConsulta = sentenciaSQL.executeQuery("SELECT * FROM medios_pago");
+
+        // Limpiamos el combo antes de llenarlo para no duplicar datos
+        cmbTipoPago.removeAllItems();
+
+        while (resultadoConsulta.next()) {
+            // Usamos el nombre de la columna 'nombre_pago' de tu script
+            cmbTipoPago.addItem(resultadoConsulta.getString("nombre_pago"));
+        }
+        
+        // Una vez lleno, lo habilitamos
+        cmbTipoPago.setEnabled(true);
+
+    } catch (Exception e) {
+        javax.swing.JOptionPane.showMessageDialog(this, "Error al cargar pagos: " + e.getMessage());
+    }
+}
+    
+    
+    
+    
+
+    public void limpiar() {
+        txtRut.setText("");
+        txtTelefono.setText("");
+        txtNombre.setText("");
+        buttonGroup1.clearSelection();
+        txtApellido.setText("");
+        txtDias.setText("");
+        
     }
 
     /**
@@ -33,26 +86,53 @@ public class frmRegistroCliente extends javax.swing.JDialog {
     // <editor-fold defaultstate="collapsed" desc="Generated Code">//GEN-BEGIN:initComponents
     private void initComponents() {
 
+        buttonGroup1 = new javax.swing.ButtonGroup();
         jPanel1 = new javax.swing.JPanel();
         jLabel1 = new javax.swing.JLabel();
+        jPanel2 = new javax.swing.JPanel();
         jLabel2 = new javax.swing.JLabel();
         jLabel3 = new javax.swing.JLabel();
         jLabel4 = new javax.swing.JLabel();
         jLabel5 = new javax.swing.JLabel();
+        txtNombre = new javax.swing.JTextField();
+        txtApellido = new javax.swing.JTextField();
+        rdoCabania2 = new javax.swing.JRadioButton();
+        rdoCabania1 = new javax.swing.JRadioButton();
+        cmbOcupantes = new javax.swing.JComboBox<>();
+        jLabel7 = new javax.swing.JLabel();
+        txtRut = new javax.swing.JTextField();
         jLabel6 = new javax.swing.JLabel();
-        jTextField1 = new javax.swing.JTextField();
-        jTextField2 = new javax.swing.JTextField();
-        jRadioButton1 = new javax.swing.JRadioButton();
-        jRadioButton2 = new javax.swing.JRadioButton();
-        jComboBox1 = new javax.swing.JComboBox<>();
+        btnIngresar = new javax.swing.JButton();
+        lblValorTotal = new javax.swing.JLabel();
+        jScrollPane1 = new javax.swing.JScrollPane();
+        jTable1 = new javax.swing.JTable();
+        jLabel8 = new javax.swing.JLabel();
+        txtTelefono = new javax.swing.JTextField();
+        jLabel9 = new javax.swing.JLabel();
+        txtDias = new javax.swing.JTextField();
+        jLabel10 = new javax.swing.JLabel();
+        cmbTipoPago = new javax.swing.JComboBox<>();
+        jLabel12 = new javax.swing.JLabel();
+        btnLimpiar = new javax.swing.JButton();
+        jScrollPane2 = new javax.swing.JScrollPane();
+        tblDatos = new javax.swing.JTable();
+        btnSalir = new javax.swing.JButton();
+        jLabel11 = new javax.swing.JLabel();
 
         setDefaultCloseOperation(javax.swing.WindowConstants.DISPOSE_ON_CLOSE);
         setPreferredSize(new java.awt.Dimension(800, 600));
+        addWindowListener(new java.awt.event.WindowAdapter() {
+            public void windowClosing(java.awt.event.WindowEvent evt) {
+                formWindowClosing(evt);
+            }
+        });
         getContentPane().setLayout(new org.netbeans.lib.awtextra.AbsoluteLayout());
 
         jPanel1.setBackground(new java.awt.Color(0, 102, 102));
 
+        jLabel1.setBackground(new java.awt.Color(255, 255, 255));
         jLabel1.setFont(new java.awt.Font("Segoe UI", 1, 36)); // NOI18N
+        jLabel1.setForeground(new java.awt.Color(255, 255, 255));
         jLabel1.setText("REGISTRO CLIENTE");
 
         javax.swing.GroupLayout jPanel1Layout = new javax.swing.GroupLayout(jPanel1);
@@ -60,75 +140,205 @@ public class frmRegistroCliente extends javax.swing.JDialog {
         jPanel1Layout.setHorizontalGroup(
             jPanel1Layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
             .addGroup(jPanel1Layout.createSequentialGroup()
-                .addContainerGap()
+                .addGap(18, 18, 18)
                 .addComponent(jLabel1, javax.swing.GroupLayout.PREFERRED_SIZE, 418, javax.swing.GroupLayout.PREFERRED_SIZE)
-                .addContainerGap(376, Short.MAX_VALUE))
+                .addContainerGap(364, Short.MAX_VALUE))
         );
         jPanel1Layout.setVerticalGroup(
             jPanel1Layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
             .addGroup(jPanel1Layout.createSequentialGroup()
-                .addGap(35, 35, 35)
+                .addGap(36, 36, 36)
                 .addComponent(jLabel1)
-                .addContainerGap(49, Short.MAX_VALUE))
+                .addContainerGap(48, Short.MAX_VALUE))
         );
 
         getContentPane().add(jPanel1, new org.netbeans.lib.awtextra.AbsoluteConstraints(0, 0, 800, -1));
 
-        jLabel2.setText("Nombre");
-        getContentPane().add(jLabel2, new org.netbeans.lib.awtextra.AbsoluteConstraints(10, 180, 230, 20));
+        jPanel2.setBorder(javax.swing.BorderFactory.createTitledBorder("Datos"));
+        jPanel2.setToolTipText("");
+        jPanel2.setFont(new java.awt.Font("Segoe UI", 1, 12)); // NOI18N
+        jPanel2.setLayout(new org.netbeans.lib.awtextra.AbsoluteLayout());
 
-        jLabel3.setText("Apellido");
-        getContentPane().add(jLabel3, new org.netbeans.lib.awtextra.AbsoluteConstraints(10, 250, -1, -1));
+        jLabel2.setText("Nombres");
+        jPanel2.add(jLabel2, new org.netbeans.lib.awtextra.AbsoluteConstraints(20, 80, 230, -1));
+
+        jLabel3.setText("Apellidos");
+        jPanel2.add(jLabel3, new org.netbeans.lib.awtextra.AbsoluteConstraints(20, 140, -1, -1));
 
         jLabel4.setText("Cabaña");
-        getContentPane().add(jLabel4, new org.netbeans.lib.awtextra.AbsoluteConstraints(260, 190, -1, -1));
+        jLabel4.setToolTipText("Seleciona una cabaña");
+        jPanel2.add(jLabel4, new org.netbeans.lib.awtextra.AbsoluteConstraints(270, 30, -1, -1));
 
         jLabel5.setText("Ocupantes");
-        getContentPane().add(jLabel5, new org.netbeans.lib.awtextra.AbsoluteConstraints(470, 190, -1, -1));
+        jLabel5.setToolTipText("Seleciona cantidad de ocupantes");
+        jPanel2.add(jLabel5, new org.netbeans.lib.awtextra.AbsoluteConstraints(460, 20, -1, -1));
 
-        jLabel6.setText("Valor por noche");
-        getContentPane().add(jLabel6, new org.netbeans.lib.awtextra.AbsoluteConstraints(620, 190, 100, -1));
-        getContentPane().add(jTextField1, new org.netbeans.lib.awtextra.AbsoluteConstraints(10, 210, 160, -1));
-        getContentPane().add(jTextField2, new org.netbeans.lib.awtextra.AbsoluteConstraints(10, 270, 160, -1));
+        txtNombre.setToolTipText("Ingrese un nombre");
+        jPanel2.add(txtNombre, new org.netbeans.lib.awtextra.AbsoluteConstraints(20, 100, 160, -1));
 
-        jRadioButton1.setText("Cabaña 2 (6 Piezas)");
-        jRadioButton1.addActionListener(new java.awt.event.ActionListener() {
+        txtApellido.setToolTipText("Ingrese un apellido");
+        jPanel2.add(txtApellido, new org.netbeans.lib.awtextra.AbsoluteConstraints(20, 160, 160, -1));
+
+        buttonGroup1.add(rdoCabania2);
+        rdoCabania2.setText("Cabaña 2 (6 Piezas)");
+        rdoCabania2.addActionListener(new java.awt.event.ActionListener() {
             public void actionPerformed(java.awt.event.ActionEvent evt) {
-                jRadioButton1ActionPerformed(evt);
+                rdoCabania2ActionPerformed(evt);
             }
         });
-        getContentPane().add(jRadioButton1, new org.netbeans.lib.awtextra.AbsoluteConstraints(260, 250, -1, -1));
+        jPanel2.add(rdoCabania2, new org.netbeans.lib.awtextra.AbsoluteConstraints(270, 90, -1, -1));
 
-        jRadioButton2.setText("Cabaña 1 (2 Piezas)");
-        jRadioButton2.addActionListener(new java.awt.event.ActionListener() {
+        buttonGroup1.add(rdoCabania1);
+        rdoCabania1.setText("Cabaña 1 (2 Piezas)");
+        rdoCabania1.addActionListener(new java.awt.event.ActionListener() {
             public void actionPerformed(java.awt.event.ActionEvent evt) {
-                jRadioButton2ActionPerformed(evt);
+                rdoCabania1ActionPerformed(evt);
             }
         });
-        getContentPane().add(jRadioButton2, new org.netbeans.lib.awtextra.AbsoluteConstraints(260, 220, -1, -1));
+        jPanel2.add(rdoCabania1, new org.netbeans.lib.awtextra.AbsoluteConstraints(270, 60, -1, -1));
 
-        jComboBox1.setModel(new javax.swing.DefaultComboBoxModel<>(new String[] { "1", "2", "3", "4", "5", "6", " " }));
-        jComboBox1.addActionListener(new java.awt.event.ActionListener() {
+        cmbOcupantes.setEnabled(false);
+        jPanel2.add(cmbOcupantes, new org.netbeans.lib.awtextra.AbsoluteConstraints(460, 50, -1, -1));
+
+        jLabel7.setText("Rut");
+        jPanel2.add(jLabel7, new org.netbeans.lib.awtextra.AbsoluteConstraints(20, 20, -1, -1));
+
+        txtRut.setToolTipText("Ingrese un rut");
+        jPanel2.add(txtRut, new org.netbeans.lib.awtextra.AbsoluteConstraints(20, 40, 160, -1));
+
+        jLabel6.setText("Valor Total");
+        jLabel6.setToolTipText("Aquí va el valor a pagar");
+        jPanel2.add(jLabel6, new org.netbeans.lib.awtextra.AbsoluteConstraints(460, 160, -1, -1));
+
+        btnIngresar.setText("Ingresar");
+        btnIngresar.setToolTipText("Click aquí para ingresar cliente");
+        btnIngresar.addActionListener(new java.awt.event.ActionListener() {
             public void actionPerformed(java.awt.event.ActionEvent evt) {
-                jComboBox1ActionPerformed(evt);
+                btnIngresarActionPerformed(evt);
             }
         });
-        getContentPane().add(jComboBox1, new org.netbeans.lib.awtextra.AbsoluteConstraints(470, 220, -1, -1));
+        jPanel2.add(btnIngresar, new org.netbeans.lib.awtextra.AbsoluteConstraints(600, 30, 150, 80));
+        jPanel2.add(lblValorTotal, new org.netbeans.lib.awtextra.AbsoluteConstraints(600, 70, 90, -1));
+
+        jTable1.setModel(new javax.swing.table.DefaultTableModel(
+            new Object [][] {
+                {null, null, null, null},
+                {null, null, null, null},
+                {null, null, null, null},
+                {null, null, null, null}
+            },
+            new String [] {
+                "Title 1", "Title 2", "Title 3", "Title 4"
+            }
+        ));
+        jScrollPane1.setViewportView(jTable1);
+
+        jPanel2.add(jScrollPane1, new org.netbeans.lib.awtextra.AbsoluteConstraints(270, 277, -1, 160));
+
+        jLabel8.setText("Teléfono Móvil");
+        jPanel2.add(jLabel8, new org.netbeans.lib.awtextra.AbsoluteConstraints(20, 200, -1, -1));
+
+        txtTelefono.setToolTipText("Aquí ingresas el teléfono");
+        jPanel2.add(txtTelefono, new org.netbeans.lib.awtextra.AbsoluteConstraints(20, 220, 160, -1));
+
+        jLabel9.setText("Días");
+        jLabel9.setToolTipText("Ingrese los días (minimo 3, máximo 7)");
+        jPanel2.add(jLabel9, new org.netbeans.lib.awtextra.AbsoluteConstraints(460, 90, -1, -1));
+        jPanel2.add(txtDias, new org.netbeans.lib.awtextra.AbsoluteConstraints(460, 120, 70, -1));
+
+        jLabel10.setFont(new java.awt.Font("Segoe UI", 2, 12)); // NOI18N
+        jLabel10.setText("Asegura tu cabaña con la mitad. El total se completa al recibir las llaves.");
+        jPanel2.add(jLabel10, new org.netbeans.lib.awtextra.AbsoluteConstraints(280, 230, -1, -1));
+
+        cmbTipoPago.setModel(new javax.swing.DefaultComboBoxModel<>(new String[] { "" }));
+        jPanel2.add(cmbTipoPago, new org.netbeans.lib.awtextra.AbsoluteConstraints(270, 160, -1, -1));
+
+        jLabel12.setText("Tipo de pago");
+        jPanel2.add(jLabel12, new org.netbeans.lib.awtextra.AbsoluteConstraints(270, 130, -1, -1));
+
+        btnLimpiar.setText("Limpiar");
+        btnLimpiar.addActionListener(new java.awt.event.ActionListener() {
+            public void actionPerformed(java.awt.event.ActionEvent evt) {
+                btnLimpiarActionPerformed(evt);
+            }
+        });
+        jPanel2.add(btnLimpiar, new org.netbeans.lib.awtextra.AbsoluteConstraints(600, 133, 150, 70));
+
+        getContentPane().add(jPanel2, new org.netbeans.lib.awtextra.AbsoluteConstraints(10, 140, 780, 260));
+
+        tblDatos.setModel(new javax.swing.table.DefaultTableModel(
+            new Object [][] {
+                {null, null, null, null, null, null, null, null, null},
+                {null, null, null, null, null, null, null, null, null},
+                {null, null, null, null, null, null, null, null, null},
+                {null, null, null, null, null, null, null, null, null}
+            },
+            new String [] {
+                "Rut", "Nombre", "Apellido", "Teléfono", "Cabaña", "Medio Pago", "Ocupantes", "Saldo", "Días"
+            }
+        ));
+        jScrollPane2.setViewportView(tblDatos);
+
+        getContentPane().add(jScrollPane2, new org.netbeans.lib.awtextra.AbsoluteConstraints(140, 430, 650, 110));
+
+        btnSalir.setText("Salir");
+        btnSalir.addActionListener(new java.awt.event.ActionListener() {
+            public void actionPerformed(java.awt.event.ActionEvent evt) {
+                btnSalirActionPerformed(evt);
+            }
+        });
+        getContentPane().add(btnSalir, new org.netbeans.lib.awtextra.AbsoluteConstraints(10, 490, 100, 50));
+
+        jLabel11.setText("Tabla de información");
+        getContentPane().add(jLabel11, new org.netbeans.lib.awtextra.AbsoluteConstraints(140, 410, -1, -1));
 
         pack();
     }// </editor-fold>//GEN-END:initComponents
 
-    private void jRadioButton1ActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_jRadioButton1ActionPerformed
-        // TODO add your handling code here:
-    }//GEN-LAST:event_jRadioButton1ActionPerformed
+    private void btnIngresarActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_btnIngresarActionPerformed
+        String rut = txtRut.getText();
+        String nombre = txtNombre.getText();
+        String apellido = txtApellido.getText();
+        String telefono = txtTelefono.getText();
+        String diasTexto = txtDias.getText();
+        
+        String cabaña;
+        
+        if (rdoCabania1.isSelected()){
+            cabaña = "Cabaña 1";
+            
+        } else {
+            cabaña = "Cabaña 2";
+        }
+        
+        int dias = Integer.parseInt(diasTexto);
+        
+        
+        
+        
+    }//GEN-LAST:event_btnIngresarActionPerformed
 
-    private void jRadioButton2ActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_jRadioButton2ActionPerformed
-        // TODO add your handling code here:
-    }//GEN-LAST:event_jRadioButton2ActionPerformed
+    private void btnSalirActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_btnSalirActionPerformed
+        this.dispose();
 
-    private void jComboBox1ActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_jComboBox1ActionPerformed
-        // TODO add your handling code here:
-    }//GEN-LAST:event_jComboBox1ActionPerformed
+    }//GEN-LAST:event_btnSalirActionPerformed
+
+    private void formWindowClosing(java.awt.event.WindowEvent evt) {//GEN-FIRST:event_formWindowClosing
+        JOptionPane.showMessageDialog(this, "Debe utilizar el botón 'Salir' para cerrar la ventana.");
+    }//GEN-LAST:event_formWindowClosing
+
+    private void btnLimpiarActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_btnLimpiarActionPerformed
+     limpiar();
+     cmbTipoPago.setEnabled(false);
+    }//GEN-LAST:event_btnLimpiarActionPerformed
+
+    private void rdoCabania1ActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_rdoCabania1ActionPerformed
+    cmbTipoPago.setEnabled(true);
+    }//GEN-LAST:event_rdoCabania1ActionPerformed
+
+    private void rdoCabania2ActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_rdoCabania2ActionPerformed
+     cmbTipoPago.setEnabled(true);   // TODO add your handling code here:
+    }//GEN-LAST:event_rdoCabania2ActionPerformed
 
     /**
      * @param args the command line arguments
@@ -173,17 +383,37 @@ public class frmRegistroCliente extends javax.swing.JDialog {
     }
 
     // Variables declaration - do not modify//GEN-BEGIN:variables
-    private javax.swing.JComboBox<String> jComboBox1;
+    private javax.swing.JButton btnIngresar;
+    private javax.swing.JButton btnLimpiar;
+    private javax.swing.JButton btnSalir;
+    private javax.swing.ButtonGroup buttonGroup1;
+    private javax.swing.JComboBox<String> cmbOcupantes;
+    private javax.swing.JComboBox<String> cmbTipoPago;
     private javax.swing.JLabel jLabel1;
+    private javax.swing.JLabel jLabel10;
+    private javax.swing.JLabel jLabel11;
+    private javax.swing.JLabel jLabel12;
     private javax.swing.JLabel jLabel2;
     private javax.swing.JLabel jLabel3;
     private javax.swing.JLabel jLabel4;
     private javax.swing.JLabel jLabel5;
     private javax.swing.JLabel jLabel6;
+    private javax.swing.JLabel jLabel7;
+    private javax.swing.JLabel jLabel8;
+    private javax.swing.JLabel jLabel9;
     private javax.swing.JPanel jPanel1;
-    private javax.swing.JRadioButton jRadioButton1;
-    private javax.swing.JRadioButton jRadioButton2;
-    private javax.swing.JTextField jTextField1;
-    private javax.swing.JTextField jTextField2;
+    private javax.swing.JPanel jPanel2;
+    private javax.swing.JScrollPane jScrollPane1;
+    private javax.swing.JScrollPane jScrollPane2;
+    private javax.swing.JTable jTable1;
+    private javax.swing.JLabel lblValorTotal;
+    private javax.swing.JRadioButton rdoCabania1;
+    private javax.swing.JRadioButton rdoCabania2;
+    private javax.swing.JTable tblDatos;
+    private javax.swing.JTextField txtApellido;
+    private javax.swing.JTextField txtDias;
+    private javax.swing.JTextField txtNombre;
+    private javax.swing.JTextField txtRut;
+    private javax.swing.JTextField txtTelefono;
     // End of variables declaration//GEN-END:variables
 }
