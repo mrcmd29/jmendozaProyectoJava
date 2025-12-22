@@ -20,10 +20,10 @@ CREATE TABLE clientes (
     tipo_cabana VARCHAR(50), --
     ocupantes INT, --
     dias_estadia INT,
-    valor_total INT --
+    
 );
 
-CREATE TABLE cabanas (
+CREATE TABLE cabanas ( --no usé esta tabla pero tenia potencial
     id_cabana INT PRIMARY KEY,
     nombre VARCHAR(50),
     precio_dia INT,

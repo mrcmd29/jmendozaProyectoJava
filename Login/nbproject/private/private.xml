@@ -3,9 +3,11 @@
     <editor-bookmarks xmlns="http://www.netbeans.org/ns/editor-bookmarks/2" lastBookmarkId="0"/>
     <open-files xmlns="http://www.netbeans.org/ns/projectui-open-files/2">
         <group>
-            <file>file:/C:/Users/JorgeUCTEstudio/Documents/NetBeansProjects/Login/src/clases/Principal.java</file>
-            <file>file:/C:/Users/JorgeUCTEstudio/Documents/NetBeansProjects/Login/src/view/frmPrincipal.java</file>
             <file>file:/C:/Users/JorgeUCTEstudio/Documents/NetBeansProjects/Login/src/view/frmRegistroCliente.java</file>
+            <file>file:/C:/Users/JorgeUCTEstudio/Documents/NetBeansProjects/Login/src/view/frmGestionar.java</file>
+            <file>file:/C:/Users/JorgeUCTEstudio/Documents/NetBeansProjects/Login/src/resources/script.sql</file>
+            <file>file:/C:/Users/JorgeUCTEstudio/Documents/NetBeansProjects/Login/src/controller/Crud.java</file>
+            <file>file:/C:/Users/JorgeUCTEstudio/Documents/NetBeansProjects/Login/src/view/frmLogin.java</file>
         </group>
     </open-files>
 </project-private>

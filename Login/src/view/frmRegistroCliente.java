@@ -1,4 +1,3 @@
-
 package view;
 
 import controller.Crud;
@@ -8,9 +7,8 @@ import java.sql.Statement;
 import javax.swing.JOptionPane;
 import model.Conexion;
 
-
 public class frmRegistroCliente extends javax.swing.JDialog {
-    
+
     Conexion objetoConexion = new Conexion();
     Crud clienteCrud = new Crud();
 
@@ -20,52 +18,60 @@ public class frmRegistroCliente extends javax.swing.JDialog {
     public frmRegistroCliente(java.awt.Frame parent, boolean modal) {
         super(parent, modal);
         initComponents();
+        txtTelefono.setText("+569");
+        txtNombre.setEnabled(false);
+        txtApellido.setEnabled(false);
+        txtTelefono.setEnabled(false);
+        rdoCabania1.setEnabled(false);
+        rdoCabania2.setEnabled(false);
         setSize(825, 600);
         setLocationRelativeTo(null);
         setDefaultCloseOperation(DO_NOTHING_ON_CLOSE);
         llenarComboPagos();
+        cmbOcupantes.setEnabled(false);
         cmbTipoPago.setEnabled(false);
-        
-
+        txtDias.setEnabled(false);
         setTitle("Registro clientes");
         setResizable(false);
-        
+        actualizarTablaPoderosa();
 
     }
     
-    public void llenarComboPagos() {
-    Connection conexion = null;
-    Statement sentenciaSQL = null;
-    ResultSet resultadoConsulta = null;
+    public void actualizarTablaPoderosa() {
     
-    // Instanciamos tu clase de conexión para obtener el enlace
-    model.Conexion objetoConexion = new model.Conexion();
-
-    try {
-        conexion = objetoConexion.establecerConexion();
-        sentenciaSQL = conexion.createStatement();
-        // Consultamos tu tabla medios_pago
-        resultadoConsulta = sentenciaSQL.executeQuery("SELECT * FROM medios_pago");
-
-        // Limpiamos el combo antes de llenarlo para no duplicar datos
-        cmbTipoPago.removeAllItems();
-
-        while (resultadoConsulta.next()) {
-            // Usamos el nombre de la columna 'nombre_pago' de tu script
-            cmbTipoPago.addItem(resultadoConsulta.getString("nombre_pago"));
-        }
-        
-        // Una vez lleno, lo habilitamos
-        cmbTipoPago.setEnabled(true);
-
-    } catch (Exception e) {
-        javax.swing.JOptionPane.showMessageDialog(this, "Error al cargar pagos: " + e.getMessage());
-    }
+    
+    tblDatos.setModel(clienteCrud.mostrarDatos());
 }
-    
-    
-    
-    
+
+    public void llenarComboPagos() {
+        Connection conexion = null;
+        Statement sentenciaSQL = null;
+        ResultSet resultadoConsulta = null;
+
+        // Instanciamos la clase
+        model.Conexion objetoConexion = new model.Conexion();
+
+        try {
+            conexion = objetoConexion.establecerConexion();
+            sentenciaSQL = conexion.createStatement();
+            // Consultamos tabla medios_pago
+            resultadoConsulta = sentenciaSQL.executeQuery("SELECT * FROM medios_pago");
+
+            // Limpiamos el combo antes de llenarlo para no duplicar datos
+            cmbTipoPago.removeAllItems();
+
+            while (resultadoConsulta.next()) {
+                // Usamos el nombre de la columna 'nombre_pago' del script
+                cmbTipoPago.addItem(resultadoConsulta.getString("nombre_pago"));
+            }
+
+            // Una vez lleno, lo habilitamos
+            cmbTipoPago.setEnabled(true);
+
+        } catch (Exception e) {
+            javax.swing.JOptionPane.showMessageDialog(this, "Error al cargar pagos: " + e.getMessage());
+        }
+    }
 
     public void limpiar() {
         txtRut.setText("");
@@ -74,7 +80,38 @@ public class frmRegistroCliente extends javax.swing.JDialog {
         buttonGroup1.clearSelection();
         txtApellido.setText("");
         txtDias.setText("");
-        
+        txtDias.setText("");
+        txtDias.setEnabled(false);
+        cmbOcupantes.removeAllItems();
+        cmbOcupantes.setEnabled(false);
+        cmbTipoPago.setEnabled(false);
+        txtNombre.setEnabled(false);
+        txtApellido.setEnabled(false);
+        txtTelefono.setEnabled(false);
+        rdoCabania1.setEnabled(false);
+        rdoCabania2.setEnabled(false);
+        lblCalculo.setText("$0");
+
+    }
+
+    public void llenarComboOcupantes() {
+
+        // 1. Limpiamos primero
+        cmbOcupantes.removeAllItems();
+
+        // 2. Usamos una lógica más directa
+        if (rdoCabania1.isSelected()) {
+            cmbOcupantes.addItem("2");
+            cmbOcupantes.addItem("4");
+        }
+
+        if (rdoCabania2.isSelected()) {
+            cmbOcupantes.addItem("6");
+            cmbOcupantes.addItem("8");
+        }
+
+        // 3. Importante: habilitar el combo al final
+        cmbOcupantes.setEnabled(true);
     }
 
     /**
@@ -114,6 +151,8 @@ public class frmRegistroCliente extends javax.swing.JDialog {
         cmbTipoPago = new javax.swing.JComboBox<>();
         jLabel12 = new javax.swing.JLabel();
         btnLimpiar = new javax.swing.JButton();
+        lblCalculoFinal = new javax.swing.JLabel();
+        lblCalculo = new javax.swing.JLabel();
         jScrollPane2 = new javax.swing.JScrollPane();
         tblDatos = new javax.swing.JTable();
         btnSalir = new javax.swing.JButton();
@@ -174,9 +213,19 @@ public class frmRegistroCliente extends javax.swing.JDialog {
         jPanel2.add(jLabel5, new org.netbeans.lib.awtextra.AbsoluteConstraints(460, 20, -1, -1));
 
         txtNombre.setToolTipText("Ingrese un nombre");
+        txtNombre.addKeyListener(new java.awt.event.KeyAdapter() {
+            public void keyTyped(java.awt.event.KeyEvent evt) {
+                txtNombreKeyTyped(evt);
+            }
+        });
         jPanel2.add(txtNombre, new org.netbeans.lib.awtextra.AbsoluteConstraints(20, 100, 160, -1));
 
         txtApellido.setToolTipText("Ingrese un apellido");
+        txtApellido.addKeyListener(new java.awt.event.KeyAdapter() {
+            public void keyTyped(java.awt.event.KeyEvent evt) {
+                txtApellidoKeyTyped(evt);
+            }
+        });
         jPanel2.add(txtApellido, new org.netbeans.lib.awtextra.AbsoluteConstraints(20, 160, 160, -1));
 
         buttonGroup1.add(rdoCabania2);
@@ -197,13 +246,25 @@ public class frmRegistroCliente extends javax.swing.JDialog {
         });
         jPanel2.add(rdoCabania1, new org.netbeans.lib.awtextra.AbsoluteConstraints(270, 60, -1, -1));
 
-        cmbOcupantes.setEnabled(false);
+        cmbOcupantes.addActionListener(new java.awt.event.ActionListener() {
+            public void actionPerformed(java.awt.event.ActionEvent evt) {
+                cmbOcupantesActionPerformed(evt);
+            }
+        });
         jPanel2.add(cmbOcupantes, new org.netbeans.lib.awtextra.AbsoluteConstraints(460, 50, -1, -1));
 
         jLabel7.setText("Rut");
         jPanel2.add(jLabel7, new org.netbeans.lib.awtextra.AbsoluteConstraints(20, 20, -1, -1));
 
         txtRut.setToolTipText("Ingrese un rut");
+        txtRut.addKeyListener(new java.awt.event.KeyAdapter() {
+            public void keyReleased(java.awt.event.KeyEvent evt) {
+                txtRutKeyReleased(evt);
+            }
+            public void keyTyped(java.awt.event.KeyEvent evt) {
+                txtRutKeyTyped(evt);
+            }
+        });
         jPanel2.add(txtRut, new org.netbeans.lib.awtextra.AbsoluteConstraints(20, 40, 160, -1));
 
         jLabel6.setText("Valor Total");
@@ -239,11 +300,38 @@ public class frmRegistroCliente extends javax.swing.JDialog {
         jPanel2.add(jLabel8, new org.netbeans.lib.awtextra.AbsoluteConstraints(20, 200, -1, -1));
 
         txtTelefono.setToolTipText("Aquí ingresas el teléfono");
+        txtTelefono.addCaretListener(new javax.swing.event.CaretListener() {
+            public void caretUpdate(javax.swing.event.CaretEvent evt) {
+                txtTelefonoCaretUpdate(evt);
+            }
+        });
+        txtTelefono.addKeyListener(new java.awt.event.KeyAdapter() {
+            public void keyReleased(java.awt.event.KeyEvent evt) {
+                txtTelefonoKeyReleased(evt);
+            }
+            public void keyTyped(java.awt.event.KeyEvent evt) {
+                txtTelefonoKeyTyped(evt);
+            }
+        });
         jPanel2.add(txtTelefono, new org.netbeans.lib.awtextra.AbsoluteConstraints(20, 220, 160, -1));
 
         jLabel9.setText("Días");
         jLabel9.setToolTipText("Ingrese los días (minimo 3, máximo 7)");
         jPanel2.add(jLabel9, new org.netbeans.lib.awtextra.AbsoluteConstraints(460, 90, -1, -1));
+
+        txtDias.addActionListener(new java.awt.event.ActionListener() {
+            public void actionPerformed(java.awt.event.ActionEvent evt) {
+                txtDiasActionPerformed(evt);
+            }
+        });
+        txtDias.addKeyListener(new java.awt.event.KeyAdapter() {
+            public void keyReleased(java.awt.event.KeyEvent evt) {
+                txtDiasKeyReleased(evt);
+            }
+            public void keyTyped(java.awt.event.KeyEvent evt) {
+                txtDiasKeyTyped(evt);
+            }
+        });
         jPanel2.add(txtDias, new org.netbeans.lib.awtextra.AbsoluteConstraints(460, 120, 70, -1));
 
         jLabel10.setFont(new java.awt.Font("Segoe UI", 2, 12)); // NOI18N
@@ -251,6 +339,11 @@ public class frmRegistroCliente extends javax.swing.JDialog {
         jPanel2.add(jLabel10, new org.netbeans.lib.awtextra.AbsoluteConstraints(280, 230, -1, -1));
 
         cmbTipoPago.setModel(new javax.swing.DefaultComboBoxModel<>(new String[] { "" }));
+        cmbTipoPago.addActionListener(new java.awt.event.ActionListener() {
+            public void actionPerformed(java.awt.event.ActionEvent evt) {
+                cmbTipoPagoActionPerformed(evt);
+            }
+        });
         jPanel2.add(cmbTipoPago, new org.netbeans.lib.awtextra.AbsoluteConstraints(270, 160, -1, -1));
 
         jLabel12.setText("Tipo de pago");
@@ -263,6 +356,8 @@ public class frmRegistroCliente extends javax.swing.JDialog {
             }
         });
         jPanel2.add(btnLimpiar, new org.netbeans.lib.awtextra.AbsoluteConstraints(600, 133, 150, 70));
+        jPanel2.add(lblCalculoFinal, new org.netbeans.lib.awtextra.AbsoluteConstraints(470, 190, -1, -1));
+        jPanel2.add(lblCalculo, new org.netbeans.lib.awtextra.AbsoluteConstraints(460, 190, -1, -1));
 
         getContentPane().add(jPanel2, new org.netbeans.lib.awtextra.AbsoluteConstraints(10, 140, 780, 260));
 
@@ -289,33 +384,80 @@ public class frmRegistroCliente extends javax.swing.JDialog {
         });
         getContentPane().add(btnSalir, new org.netbeans.lib.awtextra.AbsoluteConstraints(10, 490, 100, 50));
 
-        jLabel11.setText("Tabla de información");
+        jLabel11.setText("Últimos registros");
         getContentPane().add(jLabel11, new org.netbeans.lib.awtextra.AbsoluteConstraints(140, 410, -1, -1));
 
         pack();
     }// </editor-fold>//GEN-END:initComponents
 
     private void btnIngresarActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_btnIngresarActionPerformed
-        String rut = txtRut.getText();
-        String nombre = txtNombre.getText();
-        String apellido = txtApellido.getText();
-        String telefono = txtTelefono.getText();
-        String diasTexto = txtDias.getText();
-        
-        String cabaña;
-        
-        if (rdoCabania1.isSelected()){
-            cabaña = "Cabaña 1";
-            
-        } else {
-            cabaña = "Cabaña 2";
+
+        try {
+            // 1. Validar y capturar días
+            int dias = Integer.parseInt(txtDias.getText());
+            if (dias < 3 || dias > 7) {
+                javax.swing.JOptionPane.showMessageDialog(this, "Error: La estancia debe ser de 3 a 7 días.");
+                txtDias.setText("");
+                txtDias.requestFocus();
+                return;
+            }
+
+            // 2. Capturar datos básicos y formatear RUT
+            String rut = txtRut.getText().toUpperCase(); // Guardamos el RUT con K mayúscula
+            String nombres = txtNombre.getText();
+            String apellidos = txtApellido.getText();
+            String telefono = txtTelefono.getText();
+
+            // 3. Validar campos obligatorios
+            if (rut.isEmpty() || nombres.isEmpty() || apellidos.isEmpty()) {
+                javax.swing.JOptionPane.showMessageDialog(this, "¡Faltan datos obligatorios!");
+                return;
+            }
+
+            // 4. Capturar selecciones de ComboBox
+            String ocupantesTexto = cmbOcupantes.getSelectedItem().toString();
+            String medioPago = cmbTipoPago.getSelectedItem().toString();
+
+            // 5. Determinar Cabaña y calcular Saldo (Precio Total)
+            String cabana;
+            int precioPorDia;
+
+            if (rdoCabania1.isSelected()) {
+                cabana = "Cabaña 1";
+                precioPorDia = 40000; //  precio de la cabaña 1
+            } else {
+                cabana = "Cabaña 2";
+                precioPorDia = 60000; //  precio de la cabaña 2
+            }
+
+            int calculoSaldo = dias * precioPorDia;
+            String saldoTexto = String.valueOf(calculoSaldo);
+            // 6. LLAMAR AL MÉTODO GRABAR DEL CRUD
+            // Enviamos los 9 parámetros en el orden exacto que pide tu clase Crud
+            ;
+            clienteCrud.grabar(
+                    rut,
+                    nombres,
+                    apellidos,
+                    telefono,
+                    cabana,
+                    medioPago,
+                    ocupantesTexto,
+                    saldoTexto,
+                    String.valueOf(dias)
+            );
+
+            //  Mostrar el total al usuario antes de limpiar
+            javax.swing.JOptionPane.showMessageDialog(this, "Total a pagar: $" + calculoSaldo);
+            limpiar();
+
+        } catch (NumberFormatException e) {
+            javax.swing.JOptionPane.showMessageDialog(this, "Error: Ingrese un número válido en los días.");
+        } catch (Exception e) {
+            javax.swing.JOptionPane.showMessageDialog(this, "Ocurrió un error inesperado: " + e.getMessage());
         }
-        
-        int dias = Integer.parseInt(diasTexto);
-        
-        
-        
-        
+
+
     }//GEN-LAST:event_btnIngresarActionPerformed
 
     private void btnSalirActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_btnSalirActionPerformed
@@ -328,17 +470,181 @@ public class frmRegistroCliente extends javax.swing.JDialog {
     }//GEN-LAST:event_formWindowClosing
 
     private void btnLimpiarActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_btnLimpiarActionPerformed
-     limpiar();
-     cmbTipoPago.setEnabled(false);
+        limpiar();
+        cmbTipoPago.setEnabled(false);
     }//GEN-LAST:event_btnLimpiarActionPerformed
 
     private void rdoCabania1ActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_rdoCabania1ActionPerformed
-    cmbTipoPago.setEnabled(true);
+        cmbTipoPago.setEnabled(true);
+        llenarComboOcupantes();
+        txtDias.setEnabled(false);
+        txtDias.setText("");
+        try {
+            // 1. Validamos que el campo no esté vacío
+            if (!txtDias.getText().isEmpty()) {
+                int dias = Integer.parseInt(txtDias.getText());
+
+                // 2. Definimos precios (ajústalos a tu negocio)
+                int precioNoche = (rdoCabania1.isSelected()) ? 45000 : 60000;
+
+                // 3. Calculamos y mostramos en tu nuevo label
+                int total = dias * precioNoche;
+                lblCalculo.setText("$" + total);
+            } else {
+                lblCalculo.setText("$0");
+            }
+        } catch (NumberFormatException e) {
+            lblCalculo.setText("Error");
+        }
+
     }//GEN-LAST:event_rdoCabania1ActionPerformed
 
     private void rdoCabania2ActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_rdoCabania2ActionPerformed
-     cmbTipoPago.setEnabled(true);   // TODO add your handling code here:
+        cmbTipoPago.setEnabled(true);
+        llenarComboOcupantes();// TODO aasdasdr handling code here:
+        txtDias.setEnabled(false);
+        txtDias.setText("");
+        try {
+            // 1. Validamos que el campo no esté vacío
+            if (!txtDias.getText().isEmpty()) {
+                int dias = Integer.parseInt(txtDias.getText());
+
+                // 2. Definimos precios (ajústalos a tu negocio)
+                int precioNoche = (rdoCabania1.isSelected()) ? 45000 : 60000;
+
+                // 3. Calculamos y mostramos en tu nuevo label
+                int total = dias * precioNoche;
+                lblCalculo.setText("$" + total);
+            } else {
+                lblCalculo.setText("$0");
+            }
+        } catch (NumberFormatException e) {
+            lblCalculo.setText("Error");
+        }
     }//GEN-LAST:event_rdoCabania2ActionPerformed
+
+    private void cmbTipoPagoActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_cmbTipoPagoActionPerformed
+        if (cmbTipoPago.getSelectedItem() != null) {
+            cmbOcupantes.setEnabled(true);
+        }
+    }//GEN-LAST:event_cmbTipoPagoActionPerformed
+
+    private void txtDiasActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_txtDiasActionPerformed
+        // Evita que escriban más de 1 caracter (ya que el máximo es 7)
+
+    }//GEN-LAST:event_txtDiasActionPerformed
+
+    private void txtDiasKeyTyped(java.awt.event.KeyEvent evt) {//GEN-FIRST:event_txtDiasKeyTyped
+        if (txtDias.getText().length() >= 1) {
+            evt.consume();
+        }
+    }//GEN-LAST:event_txtDiasKeyTyped
+
+    private void cmbOcupantesActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_cmbOcupantesActionPerformed
+        // Si se seleccionó una cantidad de ocupantes, habilitamos el campo días
+        if (cmbOcupantes.getSelectedItem() != null) {
+            txtDias.setEnabled(true);
+        }
+    }//GEN-LAST:event_cmbOcupantesActionPerformed
+
+    private void txtRutKeyReleased(java.awt.event.KeyEvent evt) {//GEN-FIRST:event_txtRutKeyReleased
+        if (!txtRut.getText().trim().isEmpty()) {
+
+            txtNombre.setEnabled(true);
+            txtApellido.setEnabled(true);
+            txtTelefono.setEnabled(true);
+            rdoCabania1.setEnabled(true);
+            rdoCabania2.setEnabled(true);
+
+        } else {
+
+            txtNombre.setEnabled(false);
+            txtApellido.setEnabled(false);
+            txtTelefono.setEnabled(false);
+            rdoCabania1.setEnabled(false);
+            rdoCabania2.setEnabled(false);
+
+        }
+
+
+    }//GEN-LAST:event_txtRutKeyReleased
+
+    private void txtTelefonoCaretUpdate(javax.swing.event.CaretEvent evt) {//GEN-FIRST:event_txtTelefonoCaretUpdate
+
+    }//GEN-LAST:event_txtTelefonoCaretUpdate
+
+    private void txtTelefonoKeyReleased(java.awt.event.KeyEvent evt) {//GEN-FIRST:event_txtTelefonoKeyReleased
+
+    }//GEN-LAST:event_txtTelefonoKeyReleased
+
+    private void txtTelefonoKeyTyped(java.awt.event.KeyEvent evt) {//GEN-FIRST:event_txtTelefonoKeyTyped
+        // Si ya hay 12 o más caracteres, consumimos el evento (no deja escribir más)
+        char c = evt.getKeyChar();
+
+        // 1. Validar que sea un número. Si no es dígito, se bloquea.
+        if (!Character.isDigit(c)) {
+            evt.consume();
+        }
+
+        // 2. Validar el largo máximo de 12 caracteres
+        if (txtTelefono.getText().length() >= 12) {
+            evt.consume();
+        }
+    }//GEN-LAST:event_txtTelefonoKeyTyped
+
+    private void txtRutKeyTyped(java.awt.event.KeyEvent evt) {//GEN-FIRST:event_txtRutKeyTyped
+        // Usamos un nombre más claro para la variable
+        char caracterPresionado = evt.getKeyChar();
+
+        // 1. Agregamos la excepción: Si NO es dígito Y NO es 'k' Y NO es 'K', bloqueamos
+        if (!Character.isDigit(caracterPresionado) && caracterPresionado != 'k' && caracterPresionado != 'K') {
+            evt.consume();
+            return; // Salimos para no evaluar el largo si la tecla fue rechazada
+        }
+
+        // 2. Controlamos que no supere los 12 caracteres
+        if (txtRut.getText().length() >= 12) {
+            evt.consume();
+        }
+    }//GEN-LAST:event_txtRutKeyTyped
+
+    private void txtNombreKeyTyped(java.awt.event.KeyEvent evt) {//GEN-FIRST:event_txtNombreKeyTyped
+        char caracterPresionado = evt.getKeyChar();
+
+        // Solo permite letras y espacios. Si es otra cosa, lo bloquea.
+        if (!Character.isLetter(caracterPresionado) && !Character.isSpaceChar(caracterPresionado)) {
+            evt.consume();
+        }
+    }//GEN-LAST:event_txtNombreKeyTyped
+
+    private void txtApellidoKeyTyped(java.awt.event.KeyEvent evt) {//GEN-FIRST:event_txtApellidoKeyTyped
+        char caracterPresionado = evt.getKeyChar();
+
+        // Solo permite letras y espacios
+        if (!Character.isLetter(caracterPresionado) && !Character.isSpaceChar(caracterPresionado)) {
+            evt.consume();
+        }
+    }//GEN-LAST:event_txtApellidoKeyTyped
+
+    private void txtDiasKeyReleased(java.awt.event.KeyEvent evt) {//GEN-FIRST:event_txtDiasKeyReleased
+        try {
+            // 1. Validamos que el campo no esté vacío
+            if (!txtDias.getText().isEmpty()) {
+                int dias = Integer.parseInt(txtDias.getText());
+
+                // 2. Definimos precios (ajústalos a tu negocio)
+                int precioNoche = (rdoCabania1.isSelected()) ? 45000 : 60000;
+
+                // 3. Calculamos y mostramos en tu nuevo label
+                int total = dias * precioNoche;
+                lblCalculo.setText("$" + total);
+            } else {
+                lblCalculo.setText("$0");
+            }
+        } catch (NumberFormatException e) {
+            lblCalculo.setText("Error");
+        }
+    }//GEN-LAST:event_txtDiasKeyReleased
 
     /**
      * @param args the command line arguments
@@ -406,6 +712,8 @@ public class frmRegistroCliente extends javax.swing.JDialog {
     private javax.swing.JScrollPane jScrollPane1;
     private javax.swing.JScrollPane jScrollPane2;
     private javax.swing.JTable jTable1;
+    private javax.swing.JLabel lblCalculo;
+    private javax.swing.JLabel lblCalculoFinal;
     private javax.swing.JLabel lblValorTotal;
     private javax.swing.JRadioButton rdoCabania1;
     private javax.swing.JRadioButton rdoCabania2;
